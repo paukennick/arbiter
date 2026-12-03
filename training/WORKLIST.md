@@ -1,6 +1,6 @@
 # What to work on next
 
-Generated 2026-12-02T05:32:18+00:00 by `tools/worklist.py` from the last training cycle.
+Generated 2026-12-03T09:56:55+00:00 by `tools/worklist.py` from the last training cycle.
 
 Nothing here is a decision. Each entry says what the measurement shows and what question it raises.
 
