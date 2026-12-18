@@ -6,6 +6,7 @@
 
 _The last 10 completed, newest registry entry first._
 
+- ARB-177: A scan survives a symlink loop; CI installs a working grammar pack; the nightly job commits only a finished cycle
 - ARB-159: Adopt Omni automatic engineering document generation
 - ARB-158: CI scans use the analyzers CI installs
 - ARB-168: Repository-clustered precision bounds alongside the independent-finding bound
@@ -15,7 +16,6 @@ _The last 10 completed, newest registry entry first._
 - ARB-111: Java real-repo guard: pinned netty, tomcat and spring-security snapshots
 - ARB-157: PR checks pass on every matrix cell again
 - ARB-156: Tests that pin bytes or timing pass on Windows checkouts
-- ARB-109: Scan frozen ordinary Python pilot cohort
 
 ## In progress
 
@@ -64,31 +64,21 @@ Documents a requirement lists in `documentation_required` that none of its commi
 
 | Requirement | Status | Document | Commits checked |
 | --- | --- | --- | --- |
-| ARB-024 | completed | `docs/ci.md` | 1 |
-| ARB-030 | completed | `docs/testing-parameters.md` | 2 |
-| ARB-031 | completed | `README.md` | 1 |
-| ARB-033 | completed | `README.md` | 1 |
-| ARB-036 | completed | `README.md` | 1 |
-| ARB-037 | completed | `README.md` | 1 |
-| ARB-038 | completed | `docs/probes.md` | 3 |
-| ARB-038 | completed | `docs/ci.md` | 3 |
-| ARB-038 | completed | `.claude/skills/arbiter/SKILL.md` | 3 |
-| ARB-039 | completed | `docs/cli.md` | 2 |
-| ARB-039 | completed | `README.md` | 2 |
-| ARB-040 | completed | `SETUP.md` | 1 |
-| ARB-041 | completed | `docs/cli.md` | 2 |
-| ARB-041 | completed | `docs/architecture.md` | 2 |
-| ARB-042 | completed | `README.md` | 1 |
-| ARB-042 | completed | `docs/cli.md` | 1 |
-| ARB-045 | completed | `README.md` | 7 |
-| ARB-047 | completed | `README.md` | 7 |
-| ARB-048 | completed | `README.md` | 6 |
-| ARB-050 | completed | `README.md` | 4 |
+| ARB-043 | completed | `CHANGELOG.md` | 1 |
+| ARB-045 | completed | `README.md` | 3 |
+| ARB-047 | completed | `README.md` | 3 |
+| ARB-048 | completed | `README.md` | 3 |
+| ARB-050 | completed | `README.md` | 2 |
+| ARB-051 | completed | `README.md` | 1 |
+| ARB-052 | completed | `docs/probes.md` | 3 |
 | ARB-100 | completed | `README.md` | 2 |
 | ARB-100 | completed | `docs/cli.md` | 2 |
 | ARB-152 | completed | `docs/configuration.md` | 1 |
 | ARB-152 | completed | `CHANGELOG.md` | 1 |
+| ARB-172 | pending | `CHANGELOG.md` | 7 |
+| ARB-176 | needs_review | `docs/precision.md` | 1 |
+| ARB-176 | needs_review | `CHANGELOG.md` | 1 |
 
-Not checked, no commit names them in the scanned history: ARB-020, ARB-021, ARB-022, ARB-023, ARB-055, ARB-056, ARB-057, ARB-058, ARB-063, ARB-068, ARB-069, ARB-070, ARB-072, ARB-073, ARB-074, ARB-093, ARB-094, ARB-095, ARB-096, ARB-105, ARB-106, ARB-107, ARB-108, ARB-131, ARB-132, ARB-144, ARB-145, ARB-146, ARB-147, ARB-149, ARB-150, ARB-151, ARB-156, ARB-169, ARB-172, ARB-176.
+Not checked, no commit names them in the scanned history: ARB-020, ARB-021, ARB-022, ARB-023, ARB-024, ARB-025, ARB-026, ARB-027, ARB-028, ARB-029, ARB-030, ARB-031, ARB-032, ARB-033, ARB-034, ARB-035, ARB-036, ARB-037, ARB-038, ARB-039, ARB-040, ARB-041, ARB-042, ARB-044, ARB-055, ARB-056, ARB-057, ARB-058, ARB-063, ARB-068, ARB-069, ARB-070, ARB-072, ARB-073, ARB-074, ARB-093, ARB-094, ARB-095, ARB-096, ARB-105, ARB-106, ARB-107, ARB-108, ARB-131, ARB-132, ARB-144, ARB-145, ARB-146, ARB-147, ARB-149, ARB-150, ARB-151, ARB-156, ARB-177.
 
-Not checked, entry is not a file path: ARB-130: docs/supply-chain.md.
+Not checked, entry is not a file path: ARB-130: docs/supply-chain.md; ARB-172: docs/catch-rate.md.

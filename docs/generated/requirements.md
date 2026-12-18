@@ -8,14 +8,14 @@ Which tests and files belong to each requirement is in the [Requirements Traceab
 
 ## Status
 
-119 active requirement(s) in 19 area(s); 18 archived.
+120 active requirement(s) in 20 area(s); 18 archived.
 
 | Status | Requirements |
 | --- | --- |
 | pending | 9 |
 | needs_review | 4 |
 | proposed | 14 |
-| completed | 91 |
+| completed | 92 |
 | withdrawn | 1 |
 
 ## Functional requirements
@@ -73,7 +73,7 @@ Which tests and files belong to each requirement is in the [Requirements Traceab
 | ID | Requirement | Status | Priority | Tests | Statement |
 | --- | --- | --- | --- | --- | --- |
 | ARB-039 | PR-native output: GitHub annotations, step summary and SARIF upload | completed | high | 18 | Arbiter already renders SARIF and pr-comment.md but no CI consumed them. (more: `omni requirement show ARB-039`) |
-| ARB-046 | The suite runs in a fast and a slow tier and CI shards them | completed | high | 18 | tests/test_arbiter.py (5,516 lines, 374 tests) is split by area into files with every test keeping its name, proven by an identical pytest --collect-only id set. (more: `omni requirement show ARB-046`) |
+| ARB-046 | The suite runs in a fast and a slow tier and CI shards them | completed | high | 8 | tests/test_arbiter.py (5,516 lines, 374 tests) is split by area into files with every test keeping its name, proven by an identical pytest --collect-only id set. (more: `omni requirement show ARB-046`) |
 | ARB-092 | Enforce tooling lock in CI | completed | medium | 1 | Make CI verify a committed Arbiter tooling lock after provisioned analyzers and grammars are installed, so required tool/catalog drift fails explicitly without CI installing tools itself. |
 
 ### compatibility
@@ -235,6 +235,12 @@ Which tests and files belong to each requirement is in the [Requirements Traceab
 | ARB-058 | Tests call sys.executable instead of a bare python | proposed | low | 0 | 11 tests in tests/test_tools_training.py run 'python', which does not exist on stock Ubuntu/WSL (only python3); they fail with FileNotFoundError. |
 | ARB-059 | An analyzer that could not run is not assessed, never a clean pass | completed | high | 25 | Interview prep 2026-10-20: with ~/.cache/arbiter/semgrep-rules absent, semgrep exited 7 ('unable to find a config') with a JSON error body, and the scan recorded semgrep as ran with 0 findings; a cached run also replayed old findings because the rules directory is not part of the key. (more: `omni requirement show ARB-059`) |
 | ARB-072 | Environment preflight before every agent or scan run | proposed | high | 0 | Before work starts, check and record: which copy of arbiter is imported, the git branch and HEAD, tool and grammar versions, and that every pack compiles. (more: `omni requirement show ARB-072`) |
+
+### Reliability
+
+| ID | Requirement | Status | Priority | Tests | Statement |
+| --- | --- | --- | --- | --- | --- |
+| ARB-177 | A scan survives a symlink loop; CI installs a working grammar pack; the nightly job commits only a finished cycle | completed | high | 12 | A looping symlink is skipped and reported (SKIP_LINK_LOOP) on every supported Python instead of ending the scan. (more: `omni requirement show ARB-177`) |
 
 ## Acceptance criteria of open requirements
 

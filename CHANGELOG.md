@@ -5,6 +5,20 @@ under `[Unreleased]` (there are no release tags yet) and reference the
 `REQ-###` they serve. Rationale belongs in `.ai/project-context.md`.
 
 ## [Unreleased]
+### 2026-12-17
+
+- ARB-177 | A looping symlink is skipped and reported instead of ending the scan
+  (FAIL-161): on Python 3.11-3.12 a loop raised RuntimeError, which killed
+  nightly training runs 47-97 on kubernetes-goat. The `ast` extra caps
+  `tree-sitter-language-pack` below 1.27 (FAIL-162): 1.27+ stops `blind()`
+  stripping docstrings and `expect:` comments, and 2.0 removes `download()`.
+  The nightly job commits results only when the cycle succeeds. A test that
+  set `os.name` on the real `os` module no longer crashes pytest on Linux
+  3.10-3.11 (FAIL-163).
+- ARB-163 | The breadth r7 Python label file, planned on 2026-10-26 but not
+  yet labelled, is a strict expected failure instead of failing the backfill
+  check for every other label file; it turns red when the file appears.
+
 ### 2026-10-26
 
 - ARB-159 | OmniEngineering is updated through `eeffebd`, adding deterministic

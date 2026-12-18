@@ -194,7 +194,7 @@ Decision records and design documents in the repository:
 
 ## 9. Quality requirements
 
-17 requirement(s) name a quality attribute in their category or title (accuracy 1, capability 2, compliance 1, measurement 1, performance 4, reliability 8); 7 still open: ARB-055, ARB-056, ARB-057, ARB-058, ARB-068, ARB-072, ARB-176. Each is a row in the [Software Requirements Specification (SRS)](requirements.md).
+18 requirement(s) name a quality attribute in their category or title (Reliability 1, accuracy 1, capability 2, compliance 1, measurement 1, performance 4, reliability 8); 7 still open: ARB-055, ARB-056, ARB-057, ARB-058, ARB-068, ARB-072, ARB-176. Each is a row in the [Software Requirements Specification (SRS)](requirements.md).
 
 ## 10. Risks and technical debt
 

@@ -23,6 +23,7 @@ from arbiter.inventory import (
     MAX_FILE_BYTES,
     SKIP_DIR_LINK,
     SKIP_DIR_NAMED,
+    SKIP_LINK_LOOP,
     SKIP_LINK_OUTSIDE,
     SKIP_NUL,
     SKIP_OVERSIZE,
@@ -196,3 +197,23 @@ def test_a_clean_tree_skips_nothing(tmp_path):
     assert rep.scan_scope["skipped"]["files"] == 0
     assert not any(p.name == FILES_NOT_READ_PROBE for p in rep.probes)
     assert "NOT READ" not in render_console(rep, color=False)
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="symlinks need privileges on Windows")
+def test_a_symlink_loop_is_skipped_not_fatal(tmp_path):
+    # kubernetes-goat ships `metadata/latest -> latest`; resolving it raised
+    # RuntimeError on Python 3.11 and killed the whole scan (training runs
+    # 47-97 all died on it).
+    repo = tmp_path / "repo"
+    (repo / "metadata").mkdir(parents=True)
+    os.symlink("latest", repo / "metadata" / "latest")
+    os.symlink("b", repo / "a")
+    os.symlink("a", repo / "b", target_is_directory=True)
+    (repo / "main.py").write_text(CLEAN_PY, encoding="utf-8")
+    inv = _inv(repo)
+    assert {f.path for f in inv.files} == {"main.py"}
+    skipped = _by_path(inv)
+    assert skipped["metadata/latest"]["reason"] == SKIP_LINK_LOOP
+    assert skipped["a"]["reason"] == SKIP_LINK_LOOP
+    rep = _scan(repo)
+    assert rep is not None

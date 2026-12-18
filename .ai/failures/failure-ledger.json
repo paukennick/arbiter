@@ -2535,6 +2535,82 @@
       "prevention_rules": [],
       "prevention_notes": "A partial update can no longer mix two machines' timings in one baseline file",
       "recurrence_of": ""
+    },
+    {
+      "id": "FAIL-161",
+      "date": "2026-12-17",
+      "title": "A symlink loop ended every scan of kubernetes-goat on Python 3.11",
+      "status": "fixed",
+      "severity": "high",
+      "symptom": "Nightly training runs 47-97 (2026-10-27 to 2026-12-17, 51 runs) failed with RuntimeError: Symlink loop from /tmp/corpus/kubernetes-goat/infrastructure/metadata-db/metadata/latest/latest, raised from inventory.walk_repo",
+      "how_detected": "gh run view --log-failed on training runs 50081425100, 45041268126 and 40517631907",
+      "root_cause": "walk_repo resolved each file symlink with Path.resolve(strict=True) and caught OSError and ValueError. On Python 3.11-3.12 a loop raises RuntimeError instead (3.13+ raises OSError ELOOP), so a single looping link in a scanned repository ended the whole scan.",
+      "requirement": "ARB-177",
+      "affected": [
+        "src/arbiter/inventory.py"
+      ],
+      "fix_summary": "A loop is reported as SKIP_LINK_LOOP whether it surfaces as RuntimeError or ELOOP; an unresolvable directory is treated as a link.",
+      "fix_commits": [
+        "a87c189"
+      ],
+      "regression_tests": [
+        "tests/test_skipped_files.py::test_a_symlink_loop_is_skipped_not_fatal"
+      ],
+      "no_test_reason": "",
+      "prevention_rules": [],
+      "prevention_notes": "The regression test builds both a self-loop and a two-link loop and is run on Linux 3.11 in CI.",
+      "recurrence_of": ""
+    },
+    {
+      "id": "FAIL-162",
+      "date": "2026-12-17",
+      "title": "An unbounded tree-sitter-language-pack broke every fresh install",
+      "status": "fixed",
+      "severity": "high",
+      "symptom": "pr-check Install failed with AttributeError: module 'tree_sitter_language_pack' has no attribute 'download' (2.x); with 1.27-1.29 test_planted_blind_drops_markers_docstrings_and_cwe_names failed because blind() left the docstring and the expect: comment in place",
+      "how_detected": "PR 34 pr-check runs 50240632381 and 50244170384",
+      "root_cause": "The ast extra required tree-sitter-language-pack>=0.9 with no upper bound, so CI took each new release. 2.0 removed download(); 1.27 changed the Python grammar output blind() depends on. Bisected with tree-sitter 0.26.1: 1.24.1 and 1.25.2 pass, 1.27.4, 1.28.1 and 1.29.0 fail; the tree-sitter version does not matter.",
+      "requirement": "ARB-177",
+      "affected": [
+        "pyproject.toml",
+        ".github/workflows/train.yml"
+      ],
+      "fix_summary": "Capped at <1.27 in the ast extra and in train.yml's install line.",
+      "fix_commits": [
+        "8b707fa"
+      ],
+      "regression_tests": [
+        "tests/test_label_models.py::test_planted_blind_drops_markers_docstrings_and_cwe_names"
+      ],
+      "no_test_reason": "",
+      "prevention_rules": [],
+      "prevention_notes": "The planted-blind test fails on a grammar that stops stripping docstrings; raising the cap is a deliberate change.",
+      "recurrence_of": ""
+    },
+    {
+      "id": "FAIL-163",
+      "date": "2026-12-17",
+      "title": "A test faking os.name crashed pytest's reporting on Linux 3.10-3.11",
+      "status": "fixed",
+      "severity": "medium",
+      "symptom": "pr-check ubuntu 3.10 ended with INTERNALERROR NotImplementedError: cannot instantiate 'WindowsPath' on your system, naming no failing test",
+      "how_detected": "PR 34 pr-check and a local Linux 3.11 run",
+      "root_cause": "test_windows_runs_the_claude_binary_not_the_npm_cmd_wrapper set os.name to nt on the real os module. Before Python 3.12 pathlib picks WindowsPath from os.name at each Path() call, so pytest's own failure rendering then crashed and hid the real failure.",
+      "requirement": "ARB-177",
+      "affected": [
+        "tests/test_label_models.py"
+      ],
+      "fix_summary": "The test swaps the module's os for a SimpleNamespace carrying only name.",
+      "fix_commits": [
+        "4eaf747"
+      ],
+      "regression_tests": [
+        "tests/test_label_models.py::test_windows_runs_the_claude_binary_not_the_npm_cmd_wrapper"
+      ],
+      "no_test_reason": "",
+      "prevention_rules": [],
+      "prevention_notes": "No test should set attributes on the real os module; patch the module under test's reference instead.",
+      "recurrence_of": ""
     }
   ]
 }

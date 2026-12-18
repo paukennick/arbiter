@@ -492,9 +492,13 @@ def test_windows_runs_the_claude_binary_not_the_npm_cmd_wrapper(tmp_path, monkey
     exe = tmp_path / "node_modules" / "@anthropic-ai" / "claude-code" / "bin" / "claude.exe"
     exe.parent.mkdir(parents=True)
     exe.write_bytes(b"")
-    monkeypatch.setattr(lm.os, "name", "nt")
+    # Swap the module's `os` for a stand-in rather than setting os.name on the real
+    # module: on Python 3.10-3.11 a global os.name of "nt" makes every later Path()
+    # a WindowsPath, which cannot be built on Linux and crashed pytest itself.
+    from types import SimpleNamespace
+    monkeypatch.setattr(lm, "os", SimpleNamespace(name="nt"))
     monkeypatch.setattr(lm.shutil, "which", lambda _: str(tmp_path / "claude.CMD"))
     assert lm._claude_executable() == str(exe)
-    monkeypatch.setattr(lm.os, "name", "posix")
+    monkeypatch.setattr(lm, "os", SimpleNamespace(name="posix"))
     monkeypatch.setattr(lm.shutil, "which", lambda _: "/usr/bin/claude")
     assert lm._claude_executable() == "/usr/bin/claude"
