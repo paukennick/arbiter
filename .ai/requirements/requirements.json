@@ -3920,6 +3920,40 @@
         "Small overlap counts can produce wide or unbounded intervals",
         "CodeQL is unavailable and is not included as a detector"
       ]
+    },
+    {
+      "id": "ARB-177",
+      "category": "Reliability",
+      "title": "A scan survives a symlink loop; CI installs a working grammar pack; the nightly job commits only a finished cycle",
+      "description": "A looping symlink is skipped and reported (SKIP_LINK_LOOP) on every supported Python instead of ending the scan. The ast extra caps tree-sitter-language-pack below 1.27 (1.27+ breaks blind(); 2.0 removes download()). train.yml commits results only when the cycle succeeds. The Windows-launcher test no longer sets os.name on the real os module.",
+      "priority": "high",
+      "status": "completed",
+      "minimum_access_scope": [
+        "src/arbiter/inventory.py",
+        "tests/test_skipped_files.py",
+        "pyproject.toml",
+        ".github/workflows/train.yml",
+        "tests/test_label_models.py",
+        "CHANGELOG.md"
+      ],
+      "acceptance_criteria": [
+        "test_a_symlink_loop_is_skipped_not_fatal passes on Linux 3.11 and fails without the fix",
+        "pip install -e .[ast] resolves tree-sitter-language-pack below 1.27",
+        "test_planted_blind_drops_markers_docstrings_and_cwe_names passes in CI",
+        "the Linux 3.10 job reports failing tests by name instead of an INTERNALERROR",
+        "train.yml's save step runs on success() only"
+      ],
+      "validation_required": [
+        "PYTHONPATH=src python -m pytest -q",
+        "omni gate"
+      ],
+      "documentation_required": [
+        "CHANGELOG.md"
+      ],
+      "risk_notes": [
+        "test_the_shipped_label_files_are_backfilled stays red: breadth-r7-python-model.jsonl was pre-registered (ARB-163) but never labelled",
+        "The train workflow stays disabled; re-enabling it is a separate decision"
+      ]
     }
   ]
 }

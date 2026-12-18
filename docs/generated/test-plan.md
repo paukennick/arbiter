@@ -241,10 +241,11 @@
 | ARB-169 | pending | doctor; validate |
 | ARB-172 | pending | python -m pytest -q; python tools/mutate_tests.py; python omni gate |
 | ARB-176 | needs_review | PYTHONPATH=src python -m pytest tests/test_precision_ledger.py tests/test_label_populations.py tests/test_label_sample.py tests/test_label_models.py tests/test_precision_tiers.py -q; python tools/precision_ledger.py check; python tools/label_populations.py backfill --check |
+| ARB-177 | completed | PYTHONPATH=src python -m pytest -q; omni gate |
 
 ## 4. Requirements with no linked test
 
-28 of 118 requirement(s) have no test linked by scope, commits, ledger or graph:
+28 of 119 requirement(s) have no test linked by scope, commits, ledger or graph:
 
 - ARB-005 (pending): Establish licensing terms for arbiter
 - ARB-025 (completed): Have OmniEngineering register and verify Arbiter's live MCP server

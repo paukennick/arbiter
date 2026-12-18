@@ -425,7 +425,7 @@ def walk_repo(root: Path, repo_id: str, exclude: set[str] | None = None,
                 except RuntimeError:
                     # A loop (`latest -> latest`). Python 3.11-3.12 raise
                     # RuntimeError here, 3.13+ an ELOOP OSError; either way
-                    # one link must not end the scan (FAIL: training 47-97).
+                    # one link must not end the scan (FAIL-161).
                     skip_file(SKIP_LINK_LOOP)
                     continue
                 except OSError as exc:
