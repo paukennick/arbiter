@@ -3635,7 +3635,9 @@
       "documentation_required": [
         "changelog"
       ],
-      "risk_notes": []
+      "risk_notes": [
+        "2026-12-17: labels not yet produced; tests/test_label_populations.py::test_the_pre_registered_breadth_r7_python_labels_exist is a strict xfail until tools/gold/labels/breadth-r7-python-model.jsonl exists (then remove it and the PENDING_LABELS entry)"
+      ]
     },
     {
       "id": "ARB-111",
@@ -3934,14 +3936,16 @@
         "pyproject.toml",
         ".github/workflows/train.yml",
         "tests/test_label_models.py",
-        "CHANGELOG.md"
+        "CHANGELOG.md",
+        "tests/test_label_populations.py"
       ],
       "acceptance_criteria": [
         "test_a_symlink_loop_is_skipped_not_fatal passes on Linux 3.11 and fails without the fix",
         "pip install -e .[ast] resolves tree-sitter-language-pack below 1.27",
         "test_planted_blind_drops_markers_docstrings_and_cwe_names passes in CI",
         "the Linux 3.10 job reports failing tests by name instead of an INTERNALERROR",
-        "train.yml's save step runs on success() only"
+        "train.yml's save step runs on success() only",
+        "the missing breadth r7 Python label file is a strict xfail citing ARB-163, and the backfill check still holds every other label file"
       ],
       "validation_required": [
         "PYTHONPATH=src python -m pytest -q",

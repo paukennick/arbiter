@@ -102,9 +102,17 @@ def test_backfill_is_deterministic_and_check_holds_it(tmp_path, monkeypatch):
     assert [(r["stratum_size"], r["stratum_held_out_size"]) for r in s] == [(9, 3), (9, 3)]
 
 
+# Planned before labelling (ARB-163, ce7a346) but not yet labelled. Kept out of
+# the backfill check only while the file is absent, so every other label file
+# is still held to it; the strict xfail below turns red the day it appears.
+PENDING_LABELS = {"breadth-r7-python-model.jsonl": "ARB-163"}
+
+
 def test_the_shipped_label_files_are_backfilled():
     """Every label file the ledger reads carries a known population."""
-    failures, lines = LP.run(LP.PLAN, LP.LABELS, check=True)
+    plan = {name: src for name, src in LP.PLAN.items()
+            if name not in PENDING_LABELS or (LP.LABELS / name).exists()}
+    failures, lines = LP.run(plan, LP.LABELS, check=True)
     assert failures == 0, lines
     assert all(" 0 with unknown population" in line for line in lines), lines
 
@@ -122,3 +130,9 @@ def test_a_typescript_pack_label_on_a_js_file_is_matched_in_the_javascript_strat
     assert (ts["stratum_size"], ts["rule_population"]) == (2, 3)
     assert (js["stratum_size"], js["rule_population"]) == (1, 3)
     assert js["language"] == "typescript"  # the record itself is not rewritten
+
+
+@pytest.mark.xfail(strict=True, reason="ARB-163: breadth r7 Python labels are planned but not yet produced; "
+                   "when this passes, remove the marker and the PENDING_LABELS entry")
+def test_the_pre_registered_breadth_r7_python_labels_exist():
+    assert all((LP.LABELS / name).exists() for name in PENDING_LABELS)

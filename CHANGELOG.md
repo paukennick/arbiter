@@ -15,6 +15,9 @@ under `[Unreleased]` (there are no release tags yet) and reference the
   The nightly job commits results only when the cycle succeeds. A test that
   set `os.name` on the real `os` module no longer crashes pytest on Linux
   3.10-3.11 (FAIL-163).
+- ARB-163 | The breadth r7 Python label file, planned on 2026-10-26 but not
+  yet labelled, is a strict expected failure instead of failing the backfill
+  check for every other label file; it turns red when the file appears.
 
 ### 2026-10-26
 
