@@ -3958,6 +3958,32 @@
         "test_the_shipped_label_files_are_backfilled stays red: breadth-r7-python-model.jsonl was pre-registered (ARB-163) but never labelled",
         "The train workflow stays disabled; re-enabling it is a separate decision"
       ]
+    },
+    {
+      "id": "ARB-178",
+      "category": "Reliability",
+      "title": "Pull-request checks run on macOS as well as Linux and Windows",
+      "description": "pr-check gains a macos-15-intel cell running the fast test tier, doctor and gate like the Windows cell. The Apple Silicon macOS pool was not assigning runners on 2026-12-18; the Intel label was. Linux keeps the analyzers and self-gate.",
+      "priority": "high",
+      "status": "completed",
+      "minimum_access_scope": [
+        ".github/workflows/pr-check.yml",
+        "CHANGELOG.md"
+      ],
+      "acceptance_criteria": [
+        "pr-check runs on ubuntu-latest",
+        "windows-latest and macos-15-intel",
+        "the macOS cell passes the fast test tier"
+      ],
+      "validation_required": [
+        "pr-check on the pull request"
+      ],
+      "documentation_required": [
+        "CHANGELOG.md"
+      ],
+      "risk_notes": [
+        "GitHub retires Intel macOS images in 2027; move to an arm64 label when its queue clears"
+      ]
     }
   ]
 }

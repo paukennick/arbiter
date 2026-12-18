@@ -46,7 +46,10 @@ jobs:
       # exactly the class of defect this matrix was added to find.
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # macos-15-intel: GitHub's Apple Silicon macOS pool was not assigning
+        # runners on 2026-12-18 (capacity), the Intel label was. Move to an
+        # arm64 label when that clears; GitHub retires Intel images in 2027.
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
         python-version: ["3.11"]
         # The floor is 3.10 (REQ-040): tomllib arrived in 3.11 and the one
         # import site falls back to tomli below it. One Linux cell runs on the
