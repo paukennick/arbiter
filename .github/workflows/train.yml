@@ -124,8 +124,12 @@ jobs:
             .arbiter/knowledge.json
           retention-days: 30
 
+      # Only a cycle that finished is committed. With always() here, 51 of 60
+      # runs died early and still pushed "training run N" with a worklist that
+      # said "Incomplete", so the log read as progress. A failed run's partial
+      # results are in the artifact above.
       - name: Save what was learned
-        if: always()
+        if: success()
         run: |
           git config user.name  "arbiter-training"
           git config user.email "arbiter-training@users.noreply.github.com"

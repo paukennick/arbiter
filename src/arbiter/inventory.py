@@ -8,6 +8,7 @@ are even applicable.
 from __future__ import annotations
 
 import codecs
+import errno
 import os
 import re
 import subprocess
@@ -123,6 +124,7 @@ SKIP_OVERSIZE = f"larger than {MAX_FILE_BYTES:,} bytes"
 SKIP_UTF16 = "UTF-16 without a byte-order mark (save as UTF-8, or with a BOM)"
 SKIP_UNREADABLE = "unreadable"
 SKIP_LINK_OUTSIDE = "symbolic link to a file outside the repository (not followed)"
+SKIP_LINK_LOOP = "symbolic link that loops back on itself (not followed)"
 SKIP_GITIGNORED = "ignored by .gitignore"
 SKIP_DIR_NAMED = "vendored, build or tool directory by name (never walked)"
 SKIP_DIR_LINK = "symbolic link to a directory (not followed)"
@@ -370,7 +372,11 @@ def walk_repo(root: Path, repo_id: str, exclude: set[str] | None = None,
         kept_dirs: list[str] = []
         for d in dirnames:
             dp = Path(dirpath) / d
-            resolved = str(dp.resolve())
+            try:
+                resolved = str(dp.resolve())
+            except (OSError, RuntimeError):
+                # unresolvable (a loop); never entered, so treat it as a link
+                resolved = str(dp)
             if resolved in excluded:
                 continue
             reason = ""
@@ -416,7 +422,17 @@ def walk_repo(root: Path, repo_id: str, exclude: set[str] | None = None,
                 # the target is walked under its own name.
                 try:
                     ap.resolve(strict=True).relative_to(root)
-                except (OSError, ValueError):
+                except RuntimeError:
+                    # A loop (`latest -> latest`). Python 3.11-3.12 raise
+                    # RuntimeError here, 3.13+ an ELOOP OSError; either way
+                    # one link must not end the scan (FAIL: training 47-97).
+                    skip_file(SKIP_LINK_LOOP)
+                    continue
+                except OSError as exc:
+                    skip_file(SKIP_LINK_LOOP if exc.errno == errno.ELOOP
+                              else SKIP_LINK_OUTSIDE)
+                    continue
+                except ValueError:
                     skip_file(SKIP_LINK_OUTSIDE)
                     continue
             try:
