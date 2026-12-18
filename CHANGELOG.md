@@ -5,6 +5,12 @@ under `[Unreleased]` (there are no release tags yet) and reference the
 `REQ-###` they serve. Rationale belongs in `.ai/project-context.md`.
 
 ## [Unreleased]
+### 2026-12-18
+
+- ARB-178 | Pull-request checks run on macOS (`macos-15-intel`) as well as
+  Linux and Windows. GitHub's Apple Silicon macOS pool was not assigning
+  runners on 2026-12-18; the Intel label was.
+
 ### 2026-12-17
 
 - ARB-177 | A looping symlink is skipped and reported instead of ending the scan
