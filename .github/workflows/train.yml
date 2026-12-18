@@ -70,7 +70,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e .
-          pip install pytest tree-sitter tree-sitter-language-pack || true
+          pip install pytest tree-sitter "tree-sitter-language-pack<2" || true
 
       # Pinned, and in a script rather than inline, so the same five analyzers
       # install the same way here, on a laptop, and in the sandbox. An
