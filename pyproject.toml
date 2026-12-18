@@ -24,7 +24,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-ast = ["tree-sitter>=0.23", "tree-sitter-language-pack>=0.9,<2"]  # 2.0 removed download(), which CI and tools use
+ast = ["tree-sitter>=0.23", "tree-sitter-language-pack>=0.9,<1.27"]  # 1.27 changes the Python grammar blind() relies on (planted-blind test); 2.0 also removes download()
 tools = ["ruff", "bandit", "checkov", "semgrep"]
 # httpx2 is starlette's test client transport. Without it the app-level tests
 # skip, so the request path -- auth, TLS refusal, the limiter -- goes unexercised.
