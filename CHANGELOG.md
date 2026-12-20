@@ -5,6 +5,12 @@ under `[Unreleased]` (there are no release tags yet) and reference the
 `REQ-###` they serve. Rationale belongs in `.ai/project-context.md`.
 
 ## [Unreleased]
+### 2026-12-19
+
+- ARB-179 | Registered (pending): lift the `tree-sitter-language-pack <1.27`
+  cap from ARB-177 by making `blind()` strip docstrings and planted markers on
+  1.27+ and 2.x and replacing the `download()` call 2.0 removed.
+
 ### 2026-12-18
 
 - ARB-178 | Pull-request checks run on macOS (`macos-15-intel`) as well as

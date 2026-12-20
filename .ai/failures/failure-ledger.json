@@ -2584,7 +2584,7 @@
       ],
       "no_test_reason": "",
       "prevention_rules": [],
-      "prevention_notes": "The planted-blind test fails on a grammar that stops stripping docstrings; raising the cap is a deliberate change.",
+      "prevention_notes": "The planted-blind test fails on a grammar that stops stripping docstrings; raising the cap is a deliberate change. Lifting the cap: ARB-179.",
       "recurrence_of": ""
     },
     {

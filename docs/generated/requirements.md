@@ -8,14 +8,14 @@ Which tests and files belong to each requirement is in the [Requirements Traceab
 
 ## Status
 
-120 active requirement(s) in 20 area(s); 18 archived.
+122 active requirement(s) in 21 area(s); 18 archived.
 
 | Status | Requirements |
 | --- | --- |
-| pending | 9 |
+| pending | 10 |
 | needs_review | 4 |
 | proposed | 14 |
-| completed | 92 |
+| completed | 93 |
 | withdrawn | 1 |
 
 ## Functional requirements
@@ -73,7 +73,7 @@ Which tests and files belong to each requirement is in the [Requirements Traceab
 | ID | Requirement | Status | Priority | Tests | Statement |
 | --- | --- | --- | --- | --- | --- |
 | ARB-039 | PR-native output: GitHub annotations, step summary and SARIF upload | completed | high | 18 | Arbiter already renders SARIF and pr-comment.md but no CI consumed them. (more: `omni requirement show ARB-039`) |
-| ARB-046 | The suite runs in a fast and a slow tier and CI shards them | completed | high | 8 | tests/test_arbiter.py (5,516 lines, 374 tests) is split by area into files with every test keeping its name, proven by an identical pytest --collect-only id set. (more: `omni requirement show ARB-046`) |
+| ARB-046 | The suite runs in a fast and a slow tier and CI shards them | completed | high | 3 | tests/test_arbiter.py (5,516 lines, 374 tests) is split by area into files with every test keeping its name, proven by an identical pytest --collect-only id set. (more: `omni requirement show ARB-046`) |
 | ARB-092 | Enforce tooling lock in CI | completed | medium | 1 | Make CI verify a committed Arbiter tooling lock after provisioned analyzers and grammars are installed, so required tool/catalog drift fails explicitly without CI installing tools itself. |
 
 ### compatibility
@@ -106,6 +106,12 @@ Which tests and files belong to each requirement is in the [Requirements Traceab
 | ARB-150 | Files the walk did not read are reported and counted against coverage | completed | high | 64 | inventory.walk_repo records every skipped file (NUL byte, over the size cap, UTF-16 without a BOM, unreadable, a file symlink leaving the tree, git-ignored) and every directory it did not enter (SKIP_DIRS, symlinked, git-ignored; bounded file count) with a reason; scan_scope.skipped carries them, a files_not_read outcome joins the coverage denominator, the console and markdown print NOT READ lines, and above 50% of source-like files skipped the grade is withheld. (more: `omni requirement show ARB-150`) |
 | ARB-151 | Under --changed a changed file counts as read only if a probe read it | completed | high | 56 | narrow() counts changed files as read only when text and not generated; files_changed_read, files_changed_not_read, changed_not_read (path and reason) and files_changed_deleted (git_deleted) are recorded; the gate fails when changed files exist and none was read; a delete-only change passes and is named; --only-files refuses when none of its files is read. |
 | ARB-152 | Configuration mistakes fail closed: gate severities, suppression entries, withheld grades | completed | high | 64 | check_gate_config normalises fail_on.severity/new case-insensitively and raises on an unknown name; coverage_below and withheld_grade are type-checked. suppression_problems/check_suppress_config require reason, expires and a selector; apply_suppressions ignores invalid entries. evaluate_gate fails on a withheld grade (gate.fail_on.withheld_grade, default true, not settable false from a target root) unless withheld_by is the operator's partial scan or probes_selected (--only/--skip/--no-adapters explaining the gap). |
+
+### Dependencies
+
+| ID | Requirement | Status | Priority | Tests | Statement |
+| --- | --- | --- | --- | --- | --- |
+| ARB-179 | Lift the tree-sitter-language-pack cap: make blind() work on 1.27+ and stop calling download() | pending | medium | 93 | The ast extra pins tree-sitter-language-pack >=0.9,<1.27 (ARB-177, FAIL-162). 1.27 changed the Python grammar output blind() in tools/ground_truth/gt_common.py relies on, so blind() leaves docstrings and expect: comments in place (bisected with tree-sitter 0.26.1: 1.24.1 and 1.25.2 pass; 1.27.4, 1.28.1 and 1.29.0 fail). 2.0 removed download(). (more: `omni requirement show ARB-179`) |
 
 ### developer-tooling
 
@@ -240,7 +246,8 @@ Which tests and files belong to each requirement is in the [Requirements Traceab
 
 | ID | Requirement | Status | Priority | Tests | Statement |
 | --- | --- | --- | --- | --- | --- |
-| ARB-177 | A scan survives a symlink loop; CI installs a working grammar pack; the nightly job commits only a finished cycle | completed | high | 12 | A looping symlink is skipped and reported (SKIP_LINK_LOOP) on every supported Python instead of ending the scan. (more: `omni requirement show ARB-177`) |
+| ARB-177 | A scan survives a symlink loop; CI installs a working grammar pack; the nightly job commits only a finished cycle | completed | high | 13 | A looping symlink is skipped and reported (SKIP_LINK_LOOP) on every supported Python instead of ending the scan. (more: `omni requirement show ARB-177`) |
+| ARB-178 | Pull-request checks run on macOS as well as Linux and Windows | completed | high | 0 | pr-check gains a macos-15-intel cell running the fast test tier, doctor and gate like the Windows cell. The Apple Silicon macOS pool was not assigning runners on 2026-12-18; the Intel label was. (more: `omni requirement show ARB-178`) |
 
 ## Acceptance criteria of open requirements
 
@@ -420,6 +427,13 @@ _None recorded._
 3. report prints one claim per language
 4. ledger and packaged copy byte-identical
 5. backfill --check passes
+
+### ARB-179: Lift the tree-sitter-language-pack cap: make blind() work on 1.27+ and stop calling download()
+
+1. test_planted_blind_drops_markers_docstrings_and_cwe_names passes on the newest tree-sitter-language-pack
+2. no code calls tree_sitter_language_pack.download on 2.x
+3. the ast extra's upper bound is raised or removed and pr-check passes on Linux; Windows and macOS
+4. ARB-177's cap note and FAIL-162 point here
 
 ## Archived requirements
 

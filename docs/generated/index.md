@@ -4,7 +4,7 @@
 
 Related assistant workflow: [swe-docs](../../.claude/skills/swe-docs/SKILL.md) to when to rebuild and how to read these documents.
 
-Generated from commit `345e2f6fdbcf2f5864ba4e84722e3fb219c99a33`; code graph built at `345e2f6fdbcf`.
+Generated from commit `23f2af6e3f7d16ec1b45b19b58dc16bf04424654`; code graph built at `08b1c09e4a2f` (older than HEAD: `omni docs build` rebuilds a stale graph).
 
 Detail level: summary (`omni docs build --detail summary|full`; later rebuilds keep it).
 
@@ -24,6 +24,6 @@ Regenerate with `omni docs build`; `omni requirement add|update|complete` regene
 ## Inputs
 
 - Code graph: 98 source module(s), 102 test module(s).
-- Requirements: 120 active, 18 archived.
-- Failure ledger: 98 entries.
+- Requirements: 122 active, 18 archived.
+- Failure ledger: 101 entries.
 - Test suites: 3 registered.

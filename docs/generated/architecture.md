@@ -194,11 +194,11 @@ Decision records and design documents in the repository:
 
 ## 9. Quality requirements
 
-18 requirement(s) name a quality attribute in their category or title (Reliability 1, accuracy 1, capability 2, compliance 1, measurement 1, performance 4, reliability 8); 7 still open: ARB-055, ARB-056, ARB-057, ARB-058, ARB-068, ARB-072, ARB-176. Each is a row in the [Software Requirements Specification (SRS)](requirements.md).
+19 requirement(s) name a quality attribute in their category or title (Reliability 2, accuracy 1, capability 2, compliance 1, measurement 1, performance 4, reliability 8); 7 still open: ARB-055, ARB-056, ARB-057, ARB-058, ARB-068, ARB-072, ARB-176. Each is a row in the [Software Requirements Specification (SRS)](requirements.md).
 
 ## 10. Risks and technical debt
 
-0 open failure(s) of 98 in the failure ledger.
+0 open failure(s) of 101 in the failure ledger.
 
 9 recorded failure(s) recurred after an earlier fix (technical debt that came back): FAIL-007 repeats FAIL-005, FAIL-010 repeats FAIL-009, FAIL-011 repeats FAIL-010, FAIL-027 repeats FAIL-023, FAIL-028 repeats FAIL-006, FAIL-033 repeats FAIL-007, FAIL-038 repeats FAIL-023, FAIL-039 repeats FAIL-036, FAIL-084 repeats FAIL-067.
 
@@ -219,7 +219,9 @@ Open requirements that carry risk notes, with the notes that fit on one line (`-
 - ARB-110 (pending): Model labels are not independent truth; Learned triage can overfit tuned corpora; Labeller cost and code leaving the machine as bounded excerpts only for public code
 - ARB-153 (needs_review): Only the first repository's profile is consulted because quality thresholds are resolved once for the whole run; a multi-repo system scan cannot yet hold one set per repository (more: `omni requirement show ARB-153`; 3 more notes)
 - ARB-162 (needs_review): Labelled 2026-10-26: 389 held-out findings, v3 prompts, $17.54. Census, so these are rates, not samples. (more: `omni requirement show ARB-162`)
+- ARB-163 (pending): 2026-12-17: labels not yet produced; tests/test_label_populations.py::test_the_pre_registered_breadth_r7_python_labels_exist is a strict xfail until tools/gold/labels/breadth-r7-python-model.jsonl exists (then remove it and the PENDING_LABELS entry)
 - ARB-172 (pending): Detector dependence biases estimated totals downward; Small overlap counts can produce wide or unbounded intervals; CodeQL is unavailable and is not included as a detector
+- ARB-179 (pending): A grammar change can also move rule-pack matches; rerun the planted and held-out sets before raising the cap. (more: `omni requirement show ARB-179`; 1 more note)
 
 ## 11. Glossary
 

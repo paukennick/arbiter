@@ -242,10 +242,12 @@
 | ARB-172 | pending | python -m pytest -q; python tools/mutate_tests.py; python omni gate |
 | ARB-176 | needs_review | PYTHONPATH=src python -m pytest tests/test_precision_ledger.py tests/test_label_populations.py tests/test_label_sample.py tests/test_label_models.py tests/test_precision_tiers.py -q; python tools/precision_ledger.py check; python tools/label_populations.py backfill --check |
 | ARB-177 | completed | PYTHONPATH=src python -m pytest -q; omni gate |
+| ARB-178 | completed | pr-check on the pull request |
+| ARB-179 | pending | pytest tests/test_label_models.py with tree-sitter-language-pack 1.27+ and 2.x installed; pr-check green on all cells; omni gate |
 
 ## 4. Requirements with no linked test
 
-28 of 119 requirement(s) have no test linked by scope, commits, ledger or graph:
+29 of 121 requirement(s) have no test linked by scope, commits, ledger or graph:
 
 - ARB-005 (pending): Establish licensing terms for arbiter
 - ARB-025 (completed): Have OmniEngineering register and verify Arbiter's live MCP server
@@ -275,10 +277,11 @@
 - ARB-162 (needs_review): Held-out set r7 (Python): 20 pinned repositories frozen before scanning
 - ARB-163 (pending): Breadth set r7 Python: 180 applications frozen, dev/held-out split, scanned on pods
 - ARB-169 (pending): Workstream D: twelve statistical methods for precision, labelling cost and catch rate
+- ARB-178 (completed): Pull-request checks run on macOS as well as Linux and Windows
 
 ## 5. Regression tests from the failure ledger
 
-86 of 98 recorded failure(s) name a regression test.
+89 of 101 recorded failure(s) name a regression test.
 
 Without one: FAIL-002 (No test reads the scripts' first line or mode bits; the CHANGELOG records the repair from the bundle diff only.), FAIL-017 (The repair is a workflow step that only runs in CI; no test reads train.yml's final step or its path discovery.), FAIL-018 (Needs the cloned corpus and network access; the suite skips the corpus-dependent test when the corpus is not cloned.), FAIL-023 (The exclusions are argv in the adapter manifests and were verified empirically against a real vendored tree (the requirement's own acceptance criterion); exercising them needs bandit and checkov installed, which the suite does not assume.), FAIL-027 (Manifest argv change, like FAIL-023; exercising it needs semgrep installed, which the suite does not assume.), FAIL-028 (No test creates an ignored directory and asserts walk_repo skips it; tests/test_graph_system.py::test_output_directory_is_not_scanned covers only the current run's out_dir.), FAIL-040 (The crash lives in a third-party JIT under a specific interpreter; the 3.10 CI cell is the regression test and runs on every pull request.), FAIL-046 (A workflow file has no unit test; the self-gate's supply.unpinned-action rule is the check that catches a return to tags.), FAIL-069 (The retrieval procedure was a one-off aggregate-only acquisition command, not retained as product code; a network integration test would add unnecessary live API dependence. All 11 retrieved records were directly validated against the pinned IDs, versions, languages, and source commits.), FAIL-070 (a documentation merge artefact; tests/test_docs.py checks links and anchors, not duplicate headings, and a one-off doc check is not worth a permanent test), FAIL-081 (The schema and manifest are validated directly with Draft202012Validator; adding jsonschema as a runtime test dependency is not justified for this documentation-only contract.), FAIL-082 (This was an environment provisioning issue rather than a product defect; the full fast test tier and the repeated Omni gate are the validation evidence.).
 

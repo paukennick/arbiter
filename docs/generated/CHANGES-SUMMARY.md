@@ -6,6 +6,7 @@
 
 _The last 10 completed, newest registry entry first._
 
+- ARB-178: Pull-request checks run on macOS as well as Linux and Windows
 - ARB-177: A scan survives a symlink loop; CI installs a working grammar pack; the nightly job commits only a finished cycle
 - ARB-159: Adopt Omni automatic engineering document generation
 - ARB-158: CI scans use the analyzers CI installs
@@ -15,7 +16,6 @@ _The last 10 completed, newest registry entry first._
 - ARB-112: Preregistration for the model-labelled ARB-109 precision study (Workstream B)
 - ARB-111: Java real-repo guard: pinned netty, tomcat and spring-security snapshots
 - ARB-157: PR checks pass on every matrix cell again
-- ARB-156: Tests that pin bytes or timing pass on Windows checkouts
 
 ## In progress
 
@@ -32,6 +32,7 @@ _The last 10 completed, newest registry entry first._
 - ARB-169: Workstream D: twelve statistical methods for precision, labelling cost and catch rate (pending)
 - ARB-172: Capture-recapture catch-rate estimate across Arbiter, Semgrep and Bandit (D6) (pending)
 - ARB-176: Precision reportable per language, JavaScript apart from TypeScript (needs_review)
+- ARB-179: Lift the tree-sitter-language-pack cap: make blind() work on 1.27+ and stop calling download() (pending)
 
 ## Blocked
 
@@ -56,7 +57,7 @@ None.
 
 ## Open failures
 
-None (98 recorded).
+None (101 recorded).
 
 ## Required documentation not touched
 
@@ -79,6 +80,6 @@ Documents a requirement lists in `documentation_required` that none of its commi
 | ARB-176 | needs_review | `docs/precision.md` | 1 |
 | ARB-176 | needs_review | `CHANGELOG.md` | 1 |
 
-Not checked, no commit names them in the scanned history: ARB-020, ARB-021, ARB-022, ARB-023, ARB-024, ARB-025, ARB-026, ARB-027, ARB-028, ARB-029, ARB-030, ARB-031, ARB-032, ARB-033, ARB-034, ARB-035, ARB-036, ARB-037, ARB-038, ARB-039, ARB-040, ARB-041, ARB-042, ARB-044, ARB-055, ARB-056, ARB-057, ARB-058, ARB-063, ARB-068, ARB-069, ARB-070, ARB-072, ARB-073, ARB-074, ARB-093, ARB-094, ARB-095, ARB-096, ARB-105, ARB-106, ARB-107, ARB-108, ARB-131, ARB-132, ARB-144, ARB-145, ARB-146, ARB-147, ARB-149, ARB-150, ARB-151, ARB-156, ARB-177.
+Not checked, no commit names them in the scanned history: ARB-020, ARB-021, ARB-022, ARB-023, ARB-024, ARB-025, ARB-026, ARB-027, ARB-028, ARB-029, ARB-030, ARB-031, ARB-032, ARB-033, ARB-034, ARB-035, ARB-036, ARB-037, ARB-038, ARB-039, ARB-040, ARB-041, ARB-042, ARB-044, ARB-055, ARB-056, ARB-057, ARB-058, ARB-063, ARB-068, ARB-069, ARB-070, ARB-072, ARB-073, ARB-074, ARB-093, ARB-094, ARB-095, ARB-096, ARB-105, ARB-106, ARB-107, ARB-108, ARB-131, ARB-132, ARB-144, ARB-145, ARB-146, ARB-147, ARB-149, ARB-150, ARB-151, ARB-156, ARB-178, ARB-179.
 
 Not checked, entry is not a file path: ARB-130: docs/supply-chain.md; ARB-172: docs/catch-rate.md.
