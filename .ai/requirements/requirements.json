@@ -3956,7 +3956,8 @@
       ],
       "risk_notes": [
         "test_the_shipped_label_files_are_backfilled stays red: breadth-r7-python-model.jsonl was pre-registered (ARB-163) but never labelled",
-        "The train workflow stays disabled; re-enabling it is a separate decision"
+        "The train workflow stays disabled; re-enabling it is a separate decision",
+        "2026-12-19: lifting the <1.27 cap is tracked as ARB-179."
       ]
     },
     {
@@ -3983,6 +3984,40 @@
       ],
       "risk_notes": [
         "GitHub retires Intel macOS images in 2027; move to an arm64 label when its queue clears"
+      ]
+    },
+    {
+      "id": "ARB-179",
+      "category": "Dependencies",
+      "title": "Lift the tree-sitter-language-pack cap: make blind() work on 1.27+ and stop calling download()",
+      "description": "The ast extra pins tree-sitter-language-pack >=0.9,<1.27 (ARB-177, FAIL-162). 1.27 changed the Python grammar output blind() in tools/ground_truth/gt_common.py relies on, so blind() leaves docstrings and expect: comments in place (bisected with tree-sitter 0.26.1: 1.24.1 and 1.25.2 pass; 1.27.4, 1.28.1 and 1.29.0 fail). 2.0 removed download(). While capped, every install takes a grammar pack that falls further behind, and adopters such as OmniEngineering inherit the cap through arbiter-eval[ast]. Make blind() strip docstrings and planted markers on 1.27+ and 2.x, replace the download() call with what 2.x provides, then raise or drop the cap in pyproject.toml and train.yml.",
+      "priority": "medium",
+      "status": "pending",
+      "minimum_access_scope": [
+        "tools/ground_truth/gt_common.py",
+        "src/arbiter",
+        "pyproject.toml",
+        ".github/workflows/train.yml",
+        "tests/test_label_models.py",
+        "CHANGELOG.md"
+      ],
+      "acceptance_criteria": [
+        "test_planted_blind_drops_markers_docstrings_and_cwe_names passes on the newest tree-sitter-language-pack",
+        "no code calls tree_sitter_language_pack.download on 2.x",
+        "the ast extra's upper bound is raised or removed and pr-check passes on Linux; Windows and macOS",
+        "ARB-177's cap note and FAIL-162 point here"
+      ],
+      "validation_required": [
+        "pytest tests/test_label_models.py with tree-sitter-language-pack 1.27+ and 2.x installed",
+        "pr-check green on all cells",
+        "omni gate"
+      ],
+      "documentation_required": [
+        "CHANGELOG.md"
+      ],
+      "risk_notes": [
+        "A grammar change can also move rule-pack matches; rerun the planted and held-out sets before raising the cap.",
+        "Raising the cap changes what arbiter-eval[ast] installs for adopters; OmniEngineering takes it only through a pin move that its CI checks."
       ]
     }
   ]
